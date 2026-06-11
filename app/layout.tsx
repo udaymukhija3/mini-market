@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { HowToPlay } from "@/components/HowToPlay";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -36,6 +37,7 @@ export default function RootLayout({
               <Link className="rounded-md px-3 py-2 hover:bg-stone-100" href="/profile">
                 Record
               </Link>
+              <HowToPlay />
             </nav>
           </div>
         </header>

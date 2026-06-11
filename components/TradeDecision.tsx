@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { ActionSelector } from "@/components/ActionSelector";
 import { ConfidenceSelector } from "@/components/ConfidenceSelector";
 import { ExplanationPanel } from "@/components/ExplanationPanel";
+import { NextTrade } from "@/components/NextTrade";
 import { ShareScore } from "@/components/ShareScore";
 import { trackEvent } from "@/lib/clientAnalytics";
 import type { Confidence, MarketAttemptResponse, TradeAction } from "@/lib/marketTypes";
@@ -130,6 +131,7 @@ export function TradeDecision({
         <>
           <ExplanationPanel attempt={attempt} />
           <ShareScore puzzleId={puzzleId} shareText={attempt.shareText} />
+          <NextTrade />
         </>
       ) : null}
     </div>
