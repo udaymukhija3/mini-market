@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model MarketPuzzle {
+  id           String       @id @default(cuid())
+  puzzleNumber Int          @unique
+  publishDate  DateTime     @unique
+  title         String
+  difficulty    Difficulty   @default(MEDIUM)
+  status        PuzzleStatus @default(DRAFT)
+  prompt        Json
+  solution      Json
+  explanation   Json
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  attempts MarketAttempt[]
+}
+
+model MarketAttempt {
+  id             String     @id @default(cuid())
+  puzzleId       String
+  userId         String?
+  sessionId      String?
+  selectedAnswer String
+  confidence     Confidence
+  isCorrect      Boolean
+  score          Int
+  createdAt      DateTime   @default(now())
+
+  puzzle MarketPuzzle @relation(fields: [puzzleId], references: [id], onDelete: Cascade)
+
+  @@unique([puzzleId, userId])
+  @@unique([puzzleId, sessionId])
+  @@index([puzzleId])
+  @@index([sessionId])
+}
+
+enum Confidence {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum PuzzleStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+}
